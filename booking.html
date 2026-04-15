@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request a free quote for headlight restoration from Headlight Rescue. Pick a date and time, and we'll assess your headlights at no cost.">
+  <title>Free Quote — Headlight Rescue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar scrolled" id="main-nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.png" alt="Headlight Rescue Logo">
+        Headlight <span>Rescue</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#results">Results</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Free Quote</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Free Quote</span>
+      <h1>Request a <span class="text-gradient">Free Quote</span></h1>
+      <p style="margin-top:0.5rem; max-width:500px; margin-left:auto; margin-right:auto;">Choose a date & time for your free headlight assessment — no obligation.</p>
+    </div>
+  </div>
+
+  <!-- Booking Steps Indicator -->
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container" style="max-width:800px;">
+      <div class="booking-steps" id="booking-steps">
+        <div class="step-indicator active" data-step="1">
+          <div class="step-dot">1</div>
+          <div class="step-label">Date & Time</div>
+        </div>
+        <div class="step-connector" id="conn-1-2"></div>
+        <div class="step-indicator" data-step="2">
+          <div class="step-dot">2</div>
+          <div class="step-label">Your Info</div>
+        </div>
+        <div class="step-connector" id="conn-2-3"></div>
+        <div class="step-indicator" data-step="3">
+          <div class="step-dot">3</div>
+          <div class="step-label">Confirm</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Pick Date & Time -->
+      <div class="booking-step-content active" id="step-1">
+        <h3 style="margin-bottom:1.5rem; text-align:center;">Pick a Date & Time</h3>
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="calendar-header">
+            <button class="btn btn-secondary btn-sm" id="cal-prev">← Prev</button>
+            <h3 id="cal-month-label"></h3>
+            <button class="btn btn-secondary btn-sm" id="cal-next">Next →</button>
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+        <div id="time-slot-section" style="display:none;">
+          <h4 style="margin-bottom:1rem;">Available Times for <span id="selected-date-label" class="text-gold"></span></h4>
+          <div class="time-slots" id="time-slots">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:2rem; justify-content:flex-end;">
+          <button class="btn btn-primary" id="step1-next" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Your Details -->
+      <div class="booking-step-content" id="step-2">
+        <h3 style="margin-bottom:1.5rem; text-align:center;">Your Details</h3>
+        <div class="card">
+          <div class="slot-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cust-name">Full Name *</label>
+              <input type="text" class="form-input" id="cust-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cust-phone">Phone Number *</label>
+              <input type="tel" class="form-input" id="cust-phone" placeholder="(555) 123-4567" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-email">Email Address *</label>
+            <input type="email" class="form-input" id="cust-email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-vehicle">Vehicle (Year, Make, Model) *</label>
+            <input type="text" class="form-input" id="cust-vehicle" placeholder="2022 Honda Civic" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-notes">Additional Notes</label>
+            <textarea class="form-input" id="cust-notes" placeholder="Anything we should know? (optional)" rows="3"></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:2rem; justify-content:space-between;">
+          <button class="btn btn-secondary" id="step2-back">← Back</button>
+          <button class="btn btn-primary" id="step2-next">Review & Confirm →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirm -->
+      <div class="booking-step-content" id="step-3">
+        <h3 style="margin-bottom:1.5rem; text-align:center;">Review & Confirm</h3>
+        <div class="booking-summary" id="booking-summary">
+          <!-- Rendered by JS -->
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:2rem; justify-content:space-between;">
+          <button class="btn btn-secondary" id="step3-back">← Back</button>
+          <button class="btn btn-primary btn-lg" id="confirm-booking" style="flex:1; max-width:300px;">✓ Confirm Quote Request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal" style="text-align:center;">
+      <div class="success-icon">✓</div>
+      <h2>Quote Request Confirmed!</h2>
+      <p style="margin:1rem 0;">We'll reach out to you soon. Keep your reference code handy.</p>
+      <div class="ref-code" id="booking-ref">HR-XXXX</div>
+      <div id="modal-summary" style="text-align:left; margin:1.5rem 0;"></div>
+      <div style="display:flex; gap:1rem; justify-content:center; margin-top:1.5rem;">
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        <a href="booking.html" class="btn btn-primary">Book Another</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
